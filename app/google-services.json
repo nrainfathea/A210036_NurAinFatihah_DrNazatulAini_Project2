@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "554802646379",
+    "project_id": "theapantry-project2",
+    "storage_bucket": "theapantry-project2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:554802646379:android:e53a688c688dd49bd7102e",
+        "android_client_info": {
+          "package_name": "com.example.a210036_nurainfatihah_drnazatulaini_project2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBc6mdb-MRYbaqHG_CsdHOaURRiND0xvu8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
