@@ -133,7 +133,6 @@ fun RegisterScreen(navController: NavHostController, viewModel: PantryViewModel)
             Button(
                 onClick = {
                     if (newId.isNotEmpty() && newPass.isNotEmpty() && email.isNotEmpty()) {
-                        // Diubahsuai untuk menyokong operasi asinkronus (Room Database query) melalui lambda callback
                         viewModel.registerUser(newId, newPass) { success ->
                             if (success) {
                                 scope.launch {

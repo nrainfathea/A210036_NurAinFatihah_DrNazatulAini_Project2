@@ -35,7 +35,6 @@ import java.util.Calendar
 import java.util.Locale
 
 // ─── Spoonacular API key ──────────────────────────────────────────────────────
-// Replace the value below with your real Spoonacular API key from spoonacular.com
 private const val SPOONACULAR_API_KEY = "9041dca6fa5b466dab38c0e7d3253d8d"
 
 // ─── Spoonacular API models ───────────────────────────────────────────────────
@@ -327,7 +326,7 @@ class PantryViewModel(private val repository: PantryRepository) : ViewModel() {
 
     fun removeItem(item: ShoppingItem) { viewModelScope.launch { repository.deleteShoppingItem(item) } }
 
-    // ── Phase 3: Firebase — Community Recipes ────────────────────────────────
+    // ── Firebase — Community Recipes ────────────────────────────────
 
     fun loadCommunityRecipes() {
         viewModelScope.launch {
@@ -437,11 +436,6 @@ class PantryViewModel(private val repository: PantryRepository) : ViewModel() {
     }
 
     fun searchRecipesByPantryIngredients() {
-        // Check if API key is configured
-        if (SPOONACULAR_API_KEY == "YOUR_SPOONACULAR_API_KEY_HERE" || SPOONACULAR_API_KEY.isBlank()) {
-            _recipeError.value = "Spoonacular API key not set. Get a free key at spoonacular.com/food-api"
-            return
-        }
         val ingredients = allFoodItemsState.value.take(5).joinToString(",") { it.name }
         if (ingredients.isBlank()) {
             _recipeError.value = "Your pantry is empty! Add some items first."
@@ -465,7 +459,7 @@ class PantryViewModel(private val repository: PantryRepository) : ViewModel() {
         }
     }
 
-    // ── Phase 3: Room — Save / unsave recipes locally ─────────────────────────
+    // ── Room — Save / unsave recipes locally ─────────────────────────
 
     fun saveRecipe(recipe: SavedRecipe) {
         viewModelScope.launch { repository.insertSavedRecipe(recipe) }

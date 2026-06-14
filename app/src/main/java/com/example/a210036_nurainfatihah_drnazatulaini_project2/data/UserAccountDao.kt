@@ -12,7 +12,6 @@ interface UserAccountDao {
     @Query("SELECT * FROM user_accounts WHERE userId = :userId LIMIT 1")
     suspend fun getUserAccount(userId: String): UserAccount?
 
-    // FIXED: Changed from IGNORE to REPLACE so profile updates overwrite old data safely
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertUserAccount(user: UserAccount): Long
 }

@@ -31,7 +31,7 @@ class PantryRepository(private val database: PantryDatabase) {
     suspend fun getUserAccount(userId: String): UserAccount? = database.userAccountDao().getUserAccount(userId)
     suspend fun insertUserAccount(user: UserAccount): Long = database.userAccountDao().insertUserAccount(user)
 
-    // SavedRecipe (Phase 3 — local Room)
+    // SavedRecipe (local Room)
     fun getSavedRecipes(userId: String): Flow<List<SavedRecipe>> = database.savedRecipeDao().getSavedRecipes(userId)
     suspend fun insertSavedRecipe(recipe: SavedRecipe) = database.savedRecipeDao().insertSavedRecipe(recipe)
     suspend fun deleteSavedRecipe(recipe: SavedRecipe) = database.savedRecipeDao().deleteSavedRecipe(recipe)

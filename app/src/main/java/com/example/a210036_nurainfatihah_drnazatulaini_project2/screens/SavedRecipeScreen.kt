@@ -241,12 +241,7 @@ fun SavedRecipeCard(
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 // Saved Recipe Detail Dialog
-// Community saved: shows title, emoji, author, ingredients (bullets), instructions
-// Internet saved:  shows title, ingredients + link to Spoonacular
-// Both:            "Add Missing Ingredients to Shopping" button (instead of Close)
-// ─────────────────────────────────────────────────────────────────────────────
 @Composable
 fun SavedRecipeDetailDialog(
     recipe          : SavedRecipe,
@@ -278,7 +273,7 @@ fun SavedRecipeDetailDialog(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
 
-                // ── Header ────────────────────────────────────────────────────
+                // Header
                 Row(
                     verticalAlignment     = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -318,7 +313,7 @@ fun SavedRecipeDetailDialog(
 
                 HorizontalDivider()
 
-                // ── Ingredients ───────────────────────────────────────────────
+                // Ingredients
                 Text(
                     "🥕 Ingredients",
                     fontWeight = FontWeight.SemiBold,
@@ -387,7 +382,7 @@ fun SavedRecipeDetailDialog(
 
                 HorizontalDivider()
 
-                // ── Add Missing Ingredients to Shopping (replaces Close) ──────
+                // Add Missing Ingredients to Shopping (replaces Close)
                 Button(
                     onClick  = onAddToShopping,
                     modifier = Modifier.fillMaxWidth(),
@@ -419,7 +414,7 @@ fun SavedRecipeDetailDialog(
                     )
                 }
 
-                // ── Unsave button ─────────────────────────────────────────────
+                // Unsave button
                 TextButton(
                     onClick  = onUnsave,
                     modifier = Modifier.fillMaxWidth()

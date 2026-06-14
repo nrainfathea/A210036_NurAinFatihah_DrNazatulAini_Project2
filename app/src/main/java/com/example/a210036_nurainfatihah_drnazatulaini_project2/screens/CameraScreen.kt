@@ -43,7 +43,7 @@ import java.util.Calendar
 import java.util.Locale
 import java.util.concurrent.Executors
 
-// ─── OpenFoodFacts API models & interface ────────────────────────────────────
+// OpenFoodFacts API models & interface
 
 data class OpenFoodFactsResponse(val product: OpenFoodProduct?, val status: Int)
 data class OpenFoodProduct(
@@ -67,7 +67,7 @@ object OpenFoodFactsClient {
     }
 }
 
-// ─── Estimated shelf-life helper ─────────────────────────────────────────────
+//  Estimated shelf-life helper
 
 /** Returns a yyyy-MM-dd expiry date estimated from category tags */
 fun estimateExpiryFromCategories(categories: List<String>?): String {
@@ -90,7 +90,7 @@ fun estimateExpiryFromCategories(categories: List<String>?): String {
     return "$y-$m-$d"
 }
 
-// ─── Scan result data class passed back to PantryDetailScreen ────────────────
+//  Scan result data class passed back to PantryDetailScreen
 
 data class ScannedFoodResult(
     val name: String,
@@ -98,7 +98,7 @@ data class ScannedFoodResult(
     val barcode: String
 )
 
-// ─── Main CameraScreen ────────────────────────────────────────────────────────
+//  Main CameraScreen
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
@@ -123,7 +123,7 @@ fun CameraScreen(
 
     Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
 
-        // ── Live Camera Preview ──────────────────────────────────────────────
+        // Live Camera Preview
         val cameraProviderFuture = remember { ProcessCameraProvider.getInstance(context) }
         val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
 
@@ -203,7 +203,7 @@ fun CameraScreen(
             }
         )
 
-        // ── Top bar overlay ──────────────────────────────────────────────────
+        // Top bar overlay
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -226,12 +226,12 @@ fun CameraScreen(
             )
         }
 
-        // ── Viewfinder guide box ─────────────────────────────────────────────
+        //  Viewfinder guide box
         if (scanState is ScanState.Scanning) {
             ViewfinderOverlay()
         }
 
-        // ── Bottom state panel ───────────────────────────────────────────────
+        // Bottom state panel
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -265,7 +265,7 @@ fun CameraScreen(
     }
 }
 
-// ─── Suspend function: call OpenFoodFacts & return ScanState ─────────────────
+// Suspend function: call OpenFoodFacts & return ScanState
 
 private suspend fun fetchProductInfo(barcode: String): ScanState {
     return withContext(Dispatchers.IO) {
@@ -289,7 +289,7 @@ private suspend fun fetchProductInfo(barcode: String): ScanState {
     }
 }
 
-// ─── Sealed scan state ────────────────────────────────────────────────────────
+// Sealed scan state
 
 sealed class ScanState {
     object Scanning : ScanState()
@@ -298,7 +298,7 @@ sealed class ScanState {
     data class Error(val barcode: String, val message: String) : ScanState()
 }
 
-// ─── UI sub-composables ───────────────────────────────────────────────────────
+// UI sub-composables
 
 @Composable
 private fun ViewfinderOverlay() {

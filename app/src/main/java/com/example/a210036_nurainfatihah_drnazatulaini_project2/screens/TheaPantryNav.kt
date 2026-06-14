@@ -52,12 +52,12 @@ fun TheaPantryNav() {
                 FoodWasteScreen(navController, viewModel)
             }
 
-            // Phase 3: Community Recipes (Firestore + Spoonacular)
+            // Community Recipes (Firestore + Spoonacular)
             composable("community_recipes") {
                 CommunityRecipeScreen(navController, viewModel)
             }
 
-            // Phase 3: Saved Recipes (Room local) + Smart Shopping
+            // Saved Recipes (Room local) + Smart Shopping
             composable("saved_recipes") {
                 SavedRecipesScreen(navController, viewModel)
             }
@@ -70,7 +70,7 @@ fun TheaPantryNav() {
                 PantryDetailScreen(pantryName, navController, viewModel)
             }
 
-            // Phase 2: Camera barcode scan
+            // Camera barcode scan
             composable(
                 route = "camera/{pantryName}",
                 arguments = listOf(navArgument("pantryName") { type = NavType.StringType })

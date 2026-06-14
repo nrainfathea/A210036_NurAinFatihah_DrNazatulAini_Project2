@@ -9,6 +9,6 @@ data class PantryItem(
     val title: String,
     val count: Int,
     val icon: String,
-    val imageRes: Int?,   // FIX: Nullable — null means no background image (safe fallback)
+    val imageRes: Int?,
     val userId: String
 )

@@ -11,9 +11,9 @@ import androidx.room.RoomDatabase
         PantryItem::class,
         ShoppingItem::class,
         UserAccount::class,
-        SavedRecipe::class   // Phase 3: locally saved recipes
+        SavedRecipe::class   // locally saved recipes
     ],
-    version = 6,             // bumped from 5 → 6 for new SavedRecipe table
+    version = 6,
     exportSchema = false
 )
 abstract class PantryDatabase : RoomDatabase() {
@@ -22,7 +22,7 @@ abstract class PantryDatabase : RoomDatabase() {
     abstract fun shoppingItemDao(): ShoppingItemDao
     abstract fun pantryItemDao(): PantryItemDao
     abstract fun userAccountDao(): UserAccountDao
-    abstract fun savedRecipeDao(): SavedRecipeDao  // Phase 3
+    abstract fun savedRecipeDao(): SavedRecipeDao
 
     companion object {
         @Volatile

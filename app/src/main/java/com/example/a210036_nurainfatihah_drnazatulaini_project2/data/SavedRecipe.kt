@@ -8,10 +8,10 @@ data class SavedRecipe(
     @PrimaryKey val recipeId: String,   // Firestore doc ID or Spoonacular ID
     val userId: String,
     val title: String,
-    val authorName: String,             // "Community" or username
-    val ingredients: String,            // comma-separated ingredient list
+    val authorName: String,
+    val ingredients: String,
     val instructions: String,
     val emoji: String = "🍽️",
-    val source: String = "community",   // "community" or "internet"
+    val source: String = "community",
     val savedAt: Long = System.currentTimeMillis()
 )

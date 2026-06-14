@@ -260,7 +260,6 @@ fun EditProfileDialog(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
             ) {
-                // FIXED: Changed layout label property indicator string parameter value to "Profile Name"
                 OutlinedTextField(
                     value = editableUsername,
                     onValueChange = { editableUsername = it },

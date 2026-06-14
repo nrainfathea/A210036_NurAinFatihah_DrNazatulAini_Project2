@@ -785,9 +785,7 @@ fun EditRecipeDialog(
     )
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 // Internet Recipe Card
-// ─────────────────────────────────────────────────────────────────────────────
 @Composable
 fun InternetRecipeCard(recipe: SpoonacularRecipe, isSaved: Boolean, onClick: () -> Unit, onSave: () -> Unit) {
     ElevatedCard(
@@ -870,11 +868,7 @@ fun InternetRecipeCard(recipe: SpoonacularRecipe, isSaved: Boolean, onClick: () 
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 // Internet Recipe Detail Dialog
-// Shows: title, used ingredients, missing ingredients, link to Spoonacular,
-//        and a button to add missing items to shopping list
-// ─────────────────────────────────────────────────────────────────────────────
 @Composable
 fun InternetRecipeDetailDialog(
     recipe       : SpoonacularRecipe,
@@ -899,7 +893,7 @@ fun InternetRecipeDetailDialog(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
 
-                // ── Header ────────────────────────────────────────────────────
+                // Header
                 Row(
                     verticalAlignment     = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -922,7 +916,7 @@ fun InternetRecipeDetailDialog(
 
                 HorizontalDivider()
 
-                // ── Ingredients you HAVE ──────────────────────────────────────
+                // Ingredients you HAVE
                 if (recipe.usedIngredients.isNotEmpty()) {
                     Text(
                         "✅ Ingredients You Have (${recipe.usedIngredients.size})",
@@ -947,7 +941,7 @@ fun InternetRecipeDetailDialog(
                     }
                 }
 
-                // ── Missing ingredients ───────────────────────────────────────
+                // Missing ingredients
                 if (recipe.missedIngredients.isNotEmpty()) {
                     Text(
                         "❌ Missing Ingredients (${recipe.missedIngredients.size})",
@@ -974,7 +968,7 @@ fun InternetRecipeDetailDialog(
 
                 HorizontalDivider()
 
-                // ── Spoonacular link ──────────────────────────────────────────
+                // Spoonacular link
                 Text(
                     "🔗 Full Recipe",
                     fontWeight = FontWeight.SemiBold,
@@ -994,7 +988,7 @@ fun InternetRecipeDetailDialog(
                     Text("View Full Recipe on Spoonacular")
                 }
 
-                // ── Add missing to shopping list ──────────────────────────────
+                // Add missing to shopping list
                 if (recipe.missedIngredients.isNotEmpty()) {
                     Button(
                         onClick  = onAddMissing,
@@ -1013,7 +1007,7 @@ fun InternetRecipeDetailDialog(
                     }
                 }
 
-                // ── Close ─────────────────────────────────────────────────────
+                // Close
                 TextButton(
                     onClick  = onDismiss,
                     modifier = Modifier.fillMaxWidth()
@@ -1025,9 +1019,7 @@ fun InternetRecipeDetailDialog(
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 // Empty State
-// ─────────────────────────────────────────────────────────────────────────────
 @Composable
 fun EmptyRecipeState(
     emoji       : String,
@@ -1057,10 +1049,7 @@ fun EmptyRecipeState(
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
 // Post Recipe Dialog
-// Fields: emoji picker, recipe title, picture (optional), ingredients, instructions
-// ─────────────────────────────────────────────────────────────────────────────
 @Composable
 fun PostRecipeDialog(
     onDismiss : () -> Unit,

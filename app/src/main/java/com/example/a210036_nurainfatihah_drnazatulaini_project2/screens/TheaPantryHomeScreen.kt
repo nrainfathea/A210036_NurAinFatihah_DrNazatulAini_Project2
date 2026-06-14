@@ -308,7 +308,7 @@ fun MainListCard(
     expiry: String?,
     count: Int,
     icon: String,
-    imageRes: Int?,   // FIX: Changed from Int to Int? (nullable)
+    imageRes: Int?,
     onNavigate: () -> Unit
 ) {
     ElevatedCard(
@@ -342,7 +342,6 @@ fun MainListCard(
                         .alpha(0.4f)
                 )
             } else {
-                // Fallback background when no image is available
                 Spacer(
                     modifier = Modifier
                         .matchParentSize()
